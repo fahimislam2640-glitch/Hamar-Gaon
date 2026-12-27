@@ -46,7 +46,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Hi
 #menu #again{background:rgba(255,255,255,.85);color:#17303a;font-size:13px;padding:7px 20px}
 #end{position:absolute;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity 2.5s;text-align:center}
 #end.on{opacity:1}
-#end h2{font-size:36px}#end p{color:#cfd8dc;font-size:15px}#end b{color:#ffd66b;font-style:italic;margin-top:14px}</style></head><body>
+#end h2{font-size:36px}#end p{color:#cfd8dc;font-size:15px}#end b{color:#ffd66b;font-style:italic;margin-top:14px}</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10331f">
+<meta name="description" content="রংপুরের গাঁওয়ের দুইটা দিনের গল্প নিয়ে তৈরি একটি ৩ডি ওয়েব গেম।">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="হামার গাঁও">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head><body>
 <div id="app"><canvas id="cv"></canvas><div id="bt" class="bar"></div><div id="bb" class="bar"></div>
 <div id="goal" hidden><i id="arrow">▲</i><span id="gtext"></span></div><canvas id="mini" width="200" height="200" hidden></canvas>
 <div id="stick"><div id="knob"></div></div><button id="act" hidden></button>
@@ -1720,7 +1728,7 @@ Object.assign(CMD, {
     m.speed = 0.9; walk('maa', [[5.6, 6.45]], () => { m.ry = HALF; }); m.speed = 0.9;
     job(20, u => { const t = u * 20; busAt(4.6 + (t < 2 ? 0.35 * t * t : 1.4 + 1.4 * (t - 2))); p.x = bus.x - 0.15; p.z = bus.z - 0.46; });
     const from = { ...cam }; let t = 0;
-    scene.cine = dt => { t += dt; e = ease(Math.min(1, t / 14)), to = { x: -0.5 - e * 1.5, y: 3.0 + e * 4.2, z: 2.6 - e * 1.2, tx: (5.0 + Math.min(bus.x, 22)) / 2, ty: 1.0, tz: 7.2 }, k = ease(t / 2); for (const n in to) cam[n] = from[n] + (to[n] - from[n]) * k; dust(dt, bus.x); };
+    scene.cine = dt => { t += dt; const e = ease(Math.min(1, t / 14)), to = { x: -0.5 - e * 1.5, y: 3.0 + e * 4.2, z: 2.6 - e * 1.2, tx: (5.0 + Math.min(bus.x, 22)) / 2, ty: 1.0, tz: 7.2 }, k = ease(t / 2); for (const n in to) cam[n] = from[n] + (to[n] - from[n]) * k; dust(dt, bus.x); };
     return 7; },
   rise: () => { const from = { ...cam }; let t = 0; bus.on = false; persons.me.hidden = true;
     scene.cine = dt => { t += dt; const e = ease(t / 10), to = { x: -3, y: 17, z: 24, tx: 0, ty: 0, tz: -0.5 }; for (const n in to) cam[n] = from[n] + (to[n] - from[n]) * e; };
@@ -2261,5 +2269,13 @@ Object.assign(CMD, {
     });
   }
 })();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body></html>
